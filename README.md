@@ -1,0 +1,31 @@
+# DeliverIQ
+
+Estimate how long a food order will take and how likely it is to receive two stars or fewer. The interactive demo compares two vehicles for the same order across five Indian cities.
+
+## Run on Windows
+
+Extract the entire folder. With Python 3.11 and the Windows Python launcher installed, double-click **start.cmd**. The launcher creates a virtual environment, installs requirements, trains if needed and starts Streamlit on localhost. The first run needs internet access for dependencies. Use only trusted local model files.
+
+The private download includes the data. For a Git clone, put deliveriq_train.csv, deliveriq_test.csv and deliveriq_sample_submission.csv from the PS3 brief in data/ first. Git excludes those inputs, predictions and trained models. Run commands from the project root.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe train.py
+.\.venv\Scripts\python.exe verify.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+## Project guide
+
+- Open 01_DeliverIQ.ipynb for exploration and the two baseline models.
+- core.py builds checkout features and preprocessing. train.py reproduces the 29 model configurations, diagnostics and final predictions with a single command after setup.
+- reports/comparison.csv contains five-fold means and standard deviations. The last-fold OOB column describes bagging and random forests only. See MODEL_CARD.md for interpretation.
+- submissions/deliveriq.csv is the candidate for the leaderboard. baseline.csv is for comparison only. The rating column contains probabilities.
+- verify.py checks the submission schema, row order, probability bounds, positive times and the Streamlit controls.
+
+## Demo walkthrough
+
+Open the default Bengaluru order on Friday at 9 pm. It is raining, traffic is jammed and the trip covers 6 km. Change the bicycle to a motorbike. The estimated time drops from 149.4 to 107.3 minutes, while predicted low-rating risk remains high at 93.3%. Explain why the team would still review the order. Open Model evaluation to show the validation results and switch outcomes to inspect both plots.
+
+![Out-of-fold residuals](reports/residual.png)
