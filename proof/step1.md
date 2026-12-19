@@ -1,4 +1,5 @@
 # 1. EDA and data quality
+**[Open the executed notebook with outputs and charts](../01_DeliverIQ.ipynb)**
 
 ### Findings from the 4,000 training orders
 

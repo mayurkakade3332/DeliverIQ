@@ -15,6 +15,20 @@ Estimate how long a food order will take and how likely it is to receive two sta
 
 See the [collaboration guide](CONTRIBUTING.md) for setup, checks and pull requests.
 
+## Executed notebooks
+
+Open any notebook to read the saved results. To rerun one, use the repository root and the three original PS3 CSVs described below. Steps 3–6 refit their models and check the scores against the five-fold report. Step 7 compares all 29 configurations and recomputes the two selected models.
+
+| Step | Code and outputs | Evidence |
+| --- | --- | --- |
+| 1 | [EDA and data quality](01_DeliverIQ.ipynb) | [Proof](proof/step1.md) |
+| 2 | [Feature engineering and pipeline](02_Features.ipynb) | [Proof](proof/step2.md) |
+| 3 | [Regression family](03_Regression.ipynb) | [Proof](proof/step3.md) |
+| 4 | [Decision trees, bagging and random forests](04_Trees.ipynb) | [Proof](proof/step4.md) |
+| 5 | [AdaBoost and XGBoost](05_Boosting.ipynb) | [Proof](proof/step5.md) |
+| 6 | [Neural networks](06_ANN.ipynb) | [Proof](proof/step6.md) |
+| 7 | [Model evaluation and selection](07_Evaluation.ipynb) | [Proof](proof/step7.md) |
+
 ## Run on Windows
 
 Extract the entire folder. With Python 3.11 and the Windows Python launcher installed, double-click **start.cmd**. The launcher creates a virtual environment, installs requirements, trains if needed and starts Streamlit on localhost. The first run needs internet access for dependencies. Use only trusted local model files.
