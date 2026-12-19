@@ -238,3 +238,7 @@ assert (
 S.to_csv("submissions/deliveriq.csv", index=False)
 joblib.dump(winners, "models.joblib")
 print([w[0] for w in winners])
+
+from promise import build
+
+build()

@@ -17,3 +17,13 @@ print([m.value for m in app.metric])
 app.radio[0].set_value("low_rating").run()
 assert not app.exception
 print("Passed submission and app checks")
+
+audit = pd.read_csv("reports/audit.csv")
+assert audit.orders.iloc[0] == 800 and audit.coverage.between(0,1).all()
+for group in ["traffic","city","vehicle"]:
+    split = audit[audit.group == group]
+    assert split.orders.sum() == 800
+    assert np.isclose(np.average(split.coverage,weights=split.orders),audit.coverage.iloc[0])
+assert "Suggested promise" in app.info[0].value
+assert (app.dataframe[0].value["Promise (min)"]>0).all()
+print("Passed promise and audit checks")

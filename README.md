@@ -29,3 +29,11 @@ py -3.11 -m venv .venv
 Open the default Bengaluru order on Friday at 9 pm. It is raining, traffic is jammed and the trip covers 6 km. Change the bicycle to a motorbike. The estimated time drops from 149.4 to 107.3 minutes, while predicted low-rating risk remains high at 93.3%. Explain why the team would still review the order. Open Model evaluation to show the validation results and switch outcomes to inspect both plots.
 
 ![Out-of-fold residuals](reports/residual.png)
+
+## Presentation and customer promise
+
+Open [Presentation.html](Presentation.html) locally in a browser and use Page Down to advance. [The demo guide](DEMO.md) gives the eight-minute walkthrough and Q&A. The [model card](MODEL_CARD.md) explains where promises fall short.
+
+The app now provides a rounded delivery promise from a separately calibrated model. Run python promise.py after training to regenerate just this component. A full python train.py run includes this step. The internal evaluation appears in [audit.csv](reports/audit.csv). It is separate from the leaderboard predictions.
+
+[Presentation PDF](DeliverIQ_Slides.pdf) · [Silent walkthrough with on-screen explanations](DeliverIQ_Demo.mp4) · [Audit and limitations](MODEL_CARD.md)

@@ -16,7 +16,7 @@ h1,h2,h3 {letter-spacing:-.035em}
 )
 st.caption("DELIVERIQ    /    PS3     •     DISPATCH LAB")
 st.title("What should we tell the customer?")
-if not Path("models.joblib").exists():
+if not all(Path(f).exists() for f in ["models.joblib", "promise.joblib"]):
     st.info("Run python train.py first, then refresh the page.")
     st.stop()
 
@@ -72,6 +72,18 @@ X = pd.DataFrame(
 )
 minutes = reg.predict(X)
 risk = clf.predict_proba(X)[:, 1]
+
+
+@st.cache_resource
+def load_promise(stamp):
+    return joblib.load("promise.joblib")
+
+
+promise, margin = load_promise(Path("promise.joblib").stat().st_mtime)
+import numpy as np
+
+deadlines = np.ceil(promise.predict(X) + margin).astype(int)
+audit = pd.read_csv("reports/audit.csv")
 live, results = st.tabs(["Order forecast", "Model evaluation"])
 with live:
     st.subheader(f"{city} · {day} {hour}:00 · {vehicle.title()}")
@@ -79,6 +91,9 @@ with live:
     a.metric("Delivery estimate", f"{minutes[0]:.1f} min")
     b.metric("Two stars or fewer", f"{risk[0]:.1%}")
     c.metric("Coupon review at 50%", "Review" if risk[0] >= 0.5 else "No flag")
+    st.info(
+        f"Suggested promise • {deadlines[0]} minutes. The target is 90% on-time delivery across orders. Audit coverage was {audit.coverage.iloc[0]:.1%} on 800 orders."
+    )
     st.subheader(f"What if we switch to a {other}?")
     st.write(
         f"Estimated change of {minutes[1]-minutes[0]:+.1f} minutes and {100*(risk[1]-risk[0]):+.1f} percentage points in low-rating risk."
@@ -88,6 +103,7 @@ with live:
             {
                 "Vehicle": [vehicle, other],
                 "Minutes": minutes.round(1),
+                "Promise (min)": deadlines,
                 "Risk (%)": (risk * 100).round(1),
             }
         ),

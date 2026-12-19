@@ -28,3 +28,11 @@ Choose by average R² and ROC-AUC, then refit on all training rows. Reusing fold
 ## Decision limits
 
 At a 0.50 review threshold, about 71 of every 100 flagged orders are low-rated, but about 45 of every 100 actual low ratings go undetected. Pilot the threshold against coupon cost and review capacity. No coupon is sent. Check probability calibration, drift and city-level errors before deployment. The vehicle comparison cannot establish causality. Extreme input combinations may extrapolate beyond the observed orders.
+
+## Delivery promise and segment audit
+
+The ETA estimates the average time for a similar order. For a more conservative customer promise, promise.py refits the chosen regression architecture on 2,400 orders. It sorts actual minus predicted minutes on 800 calibration orders. The 721st residual adds 5.86 minutes to this separate model's estimate. Round the deadline up to a whole minute. This one-sided split conformal method targets 90% marginal coverage under exchangeability.
+
+In the remaining 800 orders, 721 arrived by the deadline (90.1%). Coverage fell to 79 of 92 in jams (85.9%) and 143 of 167 in Mumbai (85.6%). Review those segments before operational use. The earlier model comparison used all training rows, so this is an internal diagnostic after model selection. A fresh prospective sample is needed for independent confirmation.
+
+In reports/audit.csv, MAE and mean overrun refer to the separate promise predictor and its rounded deadline. Mean overrun includes zeros for on-time orders. The low-rating counts use a separate classifier fit on the same 2,400 rows. The full-data classifier still generates the submission.

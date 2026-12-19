@@ -7,6 +7,8 @@ python -m pip install -r requirements.txt
 if errorlevel 1 goto fail
 if not exist models.joblib python train.py
 if errorlevel 1 goto fail
+if not exist promise.joblib python promise.py
+if errorlevel 1 goto fail
 python -m streamlit run app.py --server.address localhost
 exit /b
 :fail
