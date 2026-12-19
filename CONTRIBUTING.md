@@ -2,14 +2,14 @@
 
 Accept your GitHub invitation and agree on one branch per person. These are suggested responsibilities for review and improvements. Record the work you actually do in your pull request.
 
-| Branch | Focus | First check |
-| --- | --- | --- |
-| mayur-evaluation | Step 7 and integration | Run verify.py and compare the app with reports/comparison.csv. |
-| eda-analysis | Step 1 | Run 01_DeliverIQ.ipynb and check the written findings. |
-| feature-engineering | Step 2 | Test missing weather and unseen categories in core.py. |
-| regression-models | Step 3 | Compare raw and log target results and check coefficient interpretations. |
-| tree-models | Step 4 | Review depth choices, OOB scores and feature importance. |
-| boosting-ann | Steps 5 and 6 | Check boosting round selection and interpret both ANN learning curves. |
+| Teammate | Branch | Review area | First check |
+| --- | --- | --- | --- |
+| [Mayur Kakade](https://github.com/mayurkakade3332) | `mayur-evaluation` | 7 · Model evaluation, app and integration | Run verify.py and compare the app with reports/comparison.csv. |
+| [abhay-lahane-4180](https://github.com/abhay-lahane-4180) | `eda-analysis` | 1 · EDA and data quality | Run 01_DeliverIQ.ipynb and check the written findings. |
+| [Poorva Verma](https://github.com/Poorvaa14) | `feature-engineering` | 2 · Features and preprocessing | Test missing weather and unseen categories in core.py. |
+| [Sangale Prachi Ravindra](https://github.com/Prachisangale1210) | `regression-models` | 3 · Regression and classification | Compare raw and log target results and check coefficient interpretations. |
+| [SharatMohakud](https://github.com/SharatMohakud) | `tree-models` | 4 · Decision trees, bagging and random forests | Review depth choices, OOB scores and feature importance. |
+| [Sushilkumar Navanath Pawar](https://github.com/sushil-kumar4383) | `boosting-ann` | 5–6 · Boosting and neural networks | Check boosting round selection and interpret both ANN learning curves. |
 
 ## First setup on Windows
 
