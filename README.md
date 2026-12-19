@@ -2,6 +2,19 @@
 
 Estimate how long a food order will take and how likely it is to receive two stars or fewer. The interactive demo compares two vehicles for the same order across five Indian cities.
 
+## Team and suggested responsibilities
+
+| Teammate | Branch | Review area |
+| --- | --- | --- |
+| [Mayur Kakade](https://github.com/mayurkakade3332) | `mayur-evaluation` | 7 · Model evaluation, app and integration |
+| [abhay-lahane-4180](https://github.com/abhay-lahane-4180) | `eda-analysis` | 1 · EDA and data quality |
+| [Poorva Verma](https://github.com/Poorvaa14) | `feature-engineering` | 2 · Features and preprocessing |
+| [Sangale Prachi Ravindra](https://github.com/Prachisangale1210) | `regression-models` | 3 · Regression and classification |
+| [SharatMohakud](https://github.com/SharatMohakud) | `tree-models` | 4 · Decision trees, bagging and random forests |
+| [Sushilkumar Navanath Pawar](https://github.com/sushil-kumar4383) | `boosting-ann` | 5–6 · Boosting and neural networks |
+
+See the [collaboration guide](CONTRIBUTING.md) for setup, checks and pull requests.
+
 ## Run on Windows
 
 Extract the entire folder. With Python 3.11 and the Windows Python launcher installed, double-click **start.cmd**. The launcher creates a virtual environment, installs requirements, trains if needed and starts Streamlit on localhost. The first run needs internet access for dependencies. Use only trusted local model files.
